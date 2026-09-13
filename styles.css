@@ -31,12 +31,12 @@
 	opacity: 0.3;
 }
 
-.version-settings-dropdown {
-	width: 50% !important;
+.setting-item-control select.dropdown.version-settings-dropdown {
+	width: 50%;
 }
 
-.book-settings-dropdown {
-	width: 100% !important;
+.setting-item-control select.dropdown.book-settings-dropdown {
+	width: 100%;
 }
 
 .callout[data-callout='bible'] {
