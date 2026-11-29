@@ -1,7 +1,7 @@
 {
   "id": "youversion-linker",
   "name": "YouVersion Linker",
-  "version": "1.8.1",
+  "version": "1.8.2",
   "minAppVersion": "1.2.3",
   "description": "Automatically link bible verses in your notes to YouVersion bible.",
   "author": "jaanonim",
