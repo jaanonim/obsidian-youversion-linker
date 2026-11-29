@@ -4,6 +4,7 @@ export function migrateSettings(
   settings: Partial<ObsidianYouversionLinkerSettings>,
   version: number,
 ): ObsidianYouversionLinkerSettings {
+  if (!settings) settings = {};
   if (version < 1) settings = migrateToVersion1(settings);
 
   return {
