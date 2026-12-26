@@ -1,8 +1,7 @@
 import LinkPreviewManager from '../preview/LinkPreview';
-import { BibleVersion } from '../settings/SettingsData';
+import { BibleVersion, QuoteType } from '../settings/SettingsData';
 import { escapeMarkdown } from '../utils/Markdown';
 import Verse, { VerseElement } from './Verse';
-import { QuoteSettings } from '../settings/SettingsData';
 
 export default class VerseEmbed extends Verse {
   constructor(
@@ -13,7 +12,8 @@ export default class VerseEmbed extends Verse {
     verses: Array<VerseElement>,
     private insertNewLine: boolean,
     private calloutName: string,
-    private quoteSettings: QuoteSettings,
+    private showTranslation: boolean,
+    private quoteType: QuoteType,
   ) {
     super(version, bookUrl, book, chapter, verses);
   }
@@ -24,22 +24,26 @@ export default class VerseEmbed extends Verse {
     if (content.err) {
       return `${p}>[!Error] Cannot get content of ${this.toSimpleText()}.\n`;
     } else {
-      let calloutIcon = this.quoteSettings.showBibleIcon
-        ? `[!${this.calloutName}]`
-        : this.calloutName;
-
-      if (this.quoteSettings.showBibleIcon && this.quoteSettings.collapsibleVerses) {
-        if (this.quoteSettings.collapsedByDefault) {
-          calloutIcon += '-';
-        } else {
-          calloutIcon += '+';
-        }
+      let calloutPrefix: string;
+      switch (this.quoteType) {
+        case 'plain':
+          calloutPrefix = this.calloutName;
+          break;
+        case 'callout':
+          calloutPrefix = `[!${this.calloutName}]`;
+          break;
+        case 'callout-collapsible-open':
+          calloutPrefix = `[!${this.calloutName}]+`;
+          break;
+        case 'callout-collapsible-closed':
+          calloutPrefix = `[!${this.calloutName}]-`;
+          break;
       }
 
-      const versionText = this.quoteSettings.showTranslation ? ` ${content.info.version}` : '';
+      const versionText = this.showTranslation ? ` ${content.info.version}` : '';
 
       // prettier-ignore
-      return `${p}>${calloutIcon} [${this.toSimpleText()}${versionText}](${this.getUrl()})\n>${escapeMarkdown(content.verses).replace(/\n/g,'\n>')}\n`;
+      return `${p}>${calloutPrefix} [${this.toSimpleText()}${versionText}](${this.getUrl()})\n>${escapeMarkdown(content.verses).replace(/\n/g,'\n>')}\n`;
     }
   }
 }

@@ -6,6 +6,7 @@ export function migrateSettings(
 ): ObsidianYouversionLinkerSettings {
   if (!settings) settings = {};
   if (version < 1) settings = migrateToVersion1(settings);
+  if (version < 2) settings = migrateToVersion2(settings);
 
   return {
     ...DEFAULT_SETTINGS,
@@ -13,10 +14,22 @@ export function migrateSettings(
   };
 }
 
+// Initial migration
 function migrateToVersion1(
   settings: Partial<ObsidianYouversionLinkerSettings>,
 ): Partial<ObsidianYouversionLinkerSettings> {
   settings.version = 1;
+
+  return settings;
+}
+
+// Added:
+// showTranslationInQuote: boolean;
+// quoteType: QuoteType;
+function migrateToVersion2(
+  settings: Partial<ObsidianYouversionLinkerSettings>,
+): Partial<ObsidianYouversionLinkerSettings> {
+  settings.version = 2;
 
   return settings;
 }
